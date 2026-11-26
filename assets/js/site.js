@@ -9,8 +9,13 @@
   /* ------------------------------------------------------------------ langue */
   var EN = window.DM_EN || {}
   var originals = {}
+  var current = 'fr' // langue du HTML d'origine
   function applyLang(lang) {
     root.lang = lang
+    // Rien à réécrire si la langue ne change pas (premier affichage en français) : réécrire
+    // tous les textes forcerait le navigateur à recalculer toute la page.
+    if (lang === current) { markLang(lang); return }
+    current = lang
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var key = el.getAttribute('data-i18n')
       if (!(key in originals)) originals[key] = el.innerHTML
@@ -31,6 +36,9 @@
       if (!('title' in originals)) originals.title = document.title
       document.title = lang === 'en' && EN[titleKey] ? EN[titleKey] : originals.title
     }
+    markLang(lang)
+  }
+  function markLang(lang) {
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang))
     })
@@ -245,8 +253,15 @@
     draw()
     requestAnimationFrame(frame)
   }
-  function start() { if (!running && !reduce) { running = true; last = 0; requestAnimationFrame(frame) } }
-  function stop() { running = false }
+  var loaded = document.readyState === 'complete'
+  window.addEventListener('load', function () { setTimeout(function () { loaded = true; if (wanted) start() }, 600) })
+  var wanted = false
+  function start() {
+    wanted = true
+    if (!loaded || running || reduce) return
+    running = true; last = 0; requestAnimationFrame(frame)
+  }
+  function stop() { running = false; wanted = false }
 
   if (reduce) { shown = data.candles.length; overlay = 1 }
   resize()

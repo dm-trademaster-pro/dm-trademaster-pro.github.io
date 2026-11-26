@@ -274,6 +274,15 @@ figure { margin: 0; }
 html[lang='fr'] [data-lang-block='fr'], html[lang='en'] [data-lang-block='en'] { display: block; }
 
 /* ---------- Apparition au défilement ---------- */
+main > section:not(.hero) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+@media (max-width: 860px) {
+  /* Téléphones : mêmes couleurs, effets coûteux à dessiner retirés (flou, perspective 3D, halos). */
+  .site-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(0, 5, 13, 0.97); }
+  .hero-visual, .hero-visual:hover { transform: none; box-shadow: 0 0 0 1px var(--border-strong); }
+  .btn-primary, .btn-primary:hover { box-shadow: none; }
+  .window { box-shadow: none; }
+  .timeline .progress .node { animation: none; }
+}
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
 .reveal.is-visible { opacity: 1; transform: none; }
 .no-js .reveal { opacity: 1; transform: none; }
