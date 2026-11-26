@@ -154,6 +154,18 @@ section { padding-block: clamp(4.5rem, 9vw, 7.5rem); position: relative; }
 
 /* ---------- Cartes de fonctionnalités ---------- */
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); gap: 1.25rem; }
+.community-path { margin-top: 2.5rem; padding: 1.75rem; border-radius: var(--radius-sm); border: 1px solid var(--border); background: rgba(6, 15, 28, 0.6); }
+.community-path h3 { font-size: 1.1875rem; margin-bottom: 1.25rem; }
+.community-path ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; counter-reset: step; }
+.community-path li { counter-increment: step; display: grid; gap: 0.35rem; padding-left: 2.5rem; position: relative; }
+.community-path li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.875rem; color: var(--cyan); border: 1px solid rgba(63, 188, 197, 0.5); }
+.community-path strong { color: var(--text); }
+.community-path span { font-size: 0.9375rem; color: var(--text-3); }
+.cta-final { padding-top: 0; }
+.cta-box { padding: clamp(2rem, 5vw, 3.5rem); border-radius: var(--radius); border: 1px solid rgba(63, 188, 197, 0.35); background: radial-gradient(120% 140% at 0% 0%, rgba(12, 90, 226, 0.22), rgba(6, 15, 28, 0.85) 60%); text-align: center; }
+.cta-box h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); }
+.cta-box p { margin: 1rem auto 0; max-width: 40rem; font-size: 1.125rem; }
+.cta-box .hero-actions { justify-content: center; }
 .features.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
 .card {
   position: relative; padding: 1.75rem; border-radius: var(--radius);

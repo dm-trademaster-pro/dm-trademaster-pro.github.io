@@ -87,7 +87,7 @@
   // la page, ce qui la protège de la collecte automatique par les robots de spam.
   document.querySelectorAll('a.mail[data-user][data-domain]').forEach(function (link) {
     var address = link.getAttribute('data-user') + '@' + link.getAttribute('data-domain')
-    link.textContent = address
+    if (!link.hasAttribute('data-keep-text')) link.textContent = address
     link.setAttribute('href', 'mailto:' + address)
   })
 
