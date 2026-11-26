@@ -1,6 +1,6 @@
 # DM TradeMaster Pro — site vitrine
 
-Site statique (HTML, CSS, JavaScript) présentant le logiciel DM TradeMaster Pro, en développement pour la communauté DM. Hébergé par GitHub Pages : https://kpekpassiabdelnazirandre-max.github.io/
+Site statique (HTML, CSS, JavaScript) présentant le logiciel DM TradeMaster Pro, en développement pour la communauté DM. Hébergé par GitHub Pages : https://dm-trademaster-pro.github.io/
 
 - Police Inter : SIL Open Font License 1.1 (`licences/inter-OFL-1.1.txt`).
 - Icônes et graphique animé : dessins originaux.
