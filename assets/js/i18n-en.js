@@ -44,6 +44,8 @@ window.DM_EN = {
   'cta.text': 'Follow the software’s progress, share your needs and get ready to validate the first version.',
   'cta.mail': 'Contact the DM team',
   'cta.road': 'See the roadmap',
+  'cta.addr': 'DM community address:',
+  'cta.people': 'Contact persons:',
   'hero.contact': 'Contact us',
   'c1.t': 'Designed around your needs',
   'c1.p': 'Each feature answers a real need of the community’s traders: reading the market, SMC analysis, preparing positions and controlling risk.',

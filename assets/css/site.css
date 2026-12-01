@@ -166,6 +166,10 @@ section { padding-block: clamp(4.5rem, 9vw, 7.5rem); position: relative; }
 .cta-box h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); }
 .cta-box p { margin: 1rem auto 0; max-width: 40rem; font-size: 1.125rem; }
 .cta-box .hero-actions { justify-content: center; }
+.cta-contacts { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.cta-contacts p { margin: 0.4rem auto 0; font-size: 0.9375rem; color: var(--text-3); }
+.cta-contacts a { color: var(--cyan); text-decoration: none; overflow-wrap: anywhere; }
+.cta-contacts a:hover, .cta-contacts a:focus-visible { text-decoration: underline; }
 .features.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
 .card {
   position: relative; padding: 1.75rem; border-radius: var(--radius);
