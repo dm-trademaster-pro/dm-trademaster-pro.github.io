@@ -316,3 +316,21 @@ main > section:not(.hero) { content-visibility: auto; contain-intrinsic-size: au
   .reveal { opacity: 1; transform: none; }
   .hero-visual, .hero-visual:hover { transform: none; }
 }
+
+/* ------------------------------------------------------------------ pages du compte DM (6B.2) */
+.account .account-card { max-width: 34rem; margin: 0 auto; }
+.account-form { display: grid; gap: 0.5rem; margin: 1.5rem 0; padding: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius); background: rgba(6, 15, 28, 0.6); }
+.account-form label { font-weight: 600; color: var(--text); margin-top: 0.5rem; }
+.account-form input[type="email"], .account-form input[type="password"] {
+  width: 100%; padding: 0.75rem 0.875rem; border-radius: 0.625rem; border: 1px solid var(--border);
+  background: #050b16; color: var(--text); font: inherit;
+}
+.account-form input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.account-form .check { display: flex; gap: 0.625rem; align-items: flex-start; font-weight: 400; color: var(--text-2); }
+.account-form .check input { margin-top: 0.3rem; accent-color: var(--cyan); }
+.account-form .btn { margin-top: 1rem; justify-self: start; }
+.account-form .btn[disabled] { opacity: 0.6; cursor: wait; transform: none; }
+.form-help { font-size: 0.875rem; color: var(--text-3); margin: 0; }
+.form-message { margin: 0.75rem 0 0; font-weight: 500; }
+.form-message.is-ok { color: #3fd68c; }
+.form-message.is-error { color: #ff6b7d; }

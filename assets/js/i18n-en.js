@@ -126,7 +126,7 @@ window.DM_EN = {
   'p5.t': 'Data source terms respected', 'p5.p': 'When a source forbids keeping its prices, the software stores them nowhere and blocks their export.',
   'p6.t': 'No cookies, no trackers', 'p6.p': 'This site sets no cookies, shows no ads and does not measure its audience.',
   'p7.t': 'A site protected against hacking', 'p7.p': 'Encrypted connection (HTTPS) enforced, static pages with no database and no exposed administration area, and a content security policy that blocks any external script.',
-  'p8.t': 'Nothing for spammers to exploit', 'p8.p': 'No form, no data collected, and a contact address protected against automated harvesting by bots: nothing can be misused to send unwanted messages.',
+  'p8.t': 'Nothing for spammers to exploit', 'p8.p': 'No cookies or trackers, sign-ups that are rate-limited and confirmed by e-mail, and contact addresses protected against automated harvesting by bots: nothing can be misused to send unwanted messages.',
   'p9.t': 'Beware of imitations', 'p9.p': 'DM TradeMaster Pro will never ask you by message for your broker password, a payment or access to your account. Only this site officially presents the software.',
   'sec.more': 'Read the privacy policy',
   'faq.title': 'Frequently asked questions',
