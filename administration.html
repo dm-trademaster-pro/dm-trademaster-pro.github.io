@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Sécurité : aucun script, style, image ou police venant d’un autre site ; seule connexion
+       sortante : le service de comptes DM (Supabase), pour cette page de compte. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://ssqbglsqgksjcvwoxylg.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Administration — DM TradeMaster Pro</title>
+  <meta name="description" content="Administration de la communauté DM (réservée).">
+  <meta name="theme-color" content="#00050d">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://dm-trademaster-pro.github.io/administration.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Administration — DM TradeMaster Pro">
+  <meta property="og:url" content="https://dm-trademaster-pro.github.io/administration.html">
+  <meta property="og:image" content="https://dm-trademaster-pro.github.io/assets/img/og-image.png?v=20261201">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="icon" href="assets/img/favicon-64.png" type="image/png">
+  <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#contenu" data-i18n="skip">Aller au contenu</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.label">
+      <a class="brand" href="./" aria-label="DM TradeMaster Pro, accueil" data-i18n-attr="aria-label:brand.home">
+        <img src="assets/img/dm-logo-80.png" width="40" height="40" alt="">
+        <span>DM TradeMaster <b>Pro</b></span>
+      </a>
+      <ul class="nav-links" style="display:flex;position:static;flex-direction:row;background:none;border:0;padding:0">
+        <li><a href="./" data-i18n="nav.back">Retour à l’accueil</a></li>
+        <li class="lang-item"><div class="lang" role="group" aria-label="Langue" data-i18n-attr="aria-label:nav.lang">
+          <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="contenu" class="legal account admin">
+    <div class="container"><article class="account-card admin-card">
+<span class="eyebrow">Réservé</span>
+<h1>Administration DM</h1>
+<form id="form-connexion" class="account-form" novalidate>
+  <p>Connexion avec un compte DM qui a le rôle administrateur (donné par le serveur seulement).</p>
+  <label for="email">Adresse e-mail</label>
+  <input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+  <label for="password">Mot de passe</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="72">
+  <button class="btn btn-primary" type="submit">Se connecter</button>
+  <p data-message class="form-message" aria-live="polite"></p>
+</form>
+<div id="admin" hidden>
+  <p>Connecté : <strong data-field="email"></strong> · <button type="button" class="link-button" data-action="sign-out">Se déconnecter</button> · <button type="button" class="link-button" data-action="refresh">Actualiser</button></p>
+  <p data-message class="form-message" aria-live="polite"></p>
+  <section aria-labelledby="t-vue"><h2 id="t-vue">Vue d’ensemble</h2>
+    <dl class="tiles" data-field="overview"></dl>
+    <p data-field="db"></p>
+    <progress data-field="db-bar" max="1" value="0"></progress>
+  </section>
+  <section aria-labelledby="t-membres"><h2 id="t-membres">Membres</h2>
+    <label for="filtre" class="visually-hidden">Chercher un membre</label>
+    <input id="filtre" type="search" placeholder="Chercher une adresse e-mail" autocomplete="off">
+    <div class="table-wrap"><table class="admin-table"><thead><tr>
+      <th>E-mail</th><th>Inscrit</th><th>Dernière connexion</th><th>Formule</th><th>Licence</th><th>Appareils</th><th>Dessins</th><th>Actions</th>
+    </tr></thead><tbody data-field="members"></tbody></table></div>
+  </section>
+  <section aria-labelledby="t-formules"><h2 id="t-formules">Formules</h2>
+    <div class="table-wrap"><table class="admin-table"><thead><tr>
+      <th>Formule</th><th>Ouverte</th><th>Appareils</th><th>Dessins en ligne</th><th>Jours hors ligne</th><th></th>
+    </tr></thead><tbody data-field="plans"></tbody></table></div>
+  </section>
+  <section aria-labelledby="t-erreurs"><h2 id="t-erreurs">Erreurs de synchronisation</h2>
+    <ul class="device-list" data-field="errors"></ul>
+  </section>
+  <section aria-labelledby="t-journal"><h2 id="t-journal">Journal des actions</h2>
+    <ul class="device-list" data-field="audit"></ul>
+  </section>
+</div>
+    </article></div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <ul class="footer-links">
+        <li><a href="confidentialite.html" data-i18n="foot.privacy">Politique de confidentialité</a></li>
+        <li><a href="conditions-utilisation.html" data-i18n="foot.terms">Conditions d’utilisation</a></li>
+          <li><a href="mentions-legales.html" data-i18n="foot.legal">Mentions légales</a></li>
+        <li><a href="risques.html" data-i18n="foot.risk">Avertissement sur les risques</a></li>
+      </ul>
+      <p class="footer-risk" data-i18n="foot.riskText">Le trading de produits à effet de levier (forex, CFD, indices synthétiques, cryptomonnaies) comporte un risque élevé de perte en capital et ne convient pas à tous les investisseurs. Les informations de ce site ne constituent pas des conseils en investissement.</p>
+      <p class="footer-risk">© <span data-year>2026</span> Abdel Nazir André KPEKPASSI · <span data-i18n="foot.country">Bénin</span></p>
+    </div>
+  </footer>
+  <script src="assets/js/i18n-en.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/dm-session.js" defer></script>
+  <script src="assets/js/administration.js" defer></script>
+</body>
+</html>

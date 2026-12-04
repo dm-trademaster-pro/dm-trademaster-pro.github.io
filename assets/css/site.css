@@ -334,3 +334,38 @@ main > section:not(.hero) { content-visibility: auto; contain-intrinsic-size: au
 .form-message { margin: 0.75rem 0 0; font-weight: 500; }
 .form-message.is-ok { color: #3fd68c; }
 .form-message.is-error { color: #ff6b7d; }
+
+/* Phase 6B.7 : Mon compte et Administration (utilisables sur téléphone). */
+.link-button { background: none; border: 0; padding: 0; color: var(--cyan); font: inherit; cursor: pointer; text-decoration: underline; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem; margin: 0.5rem 0 0; }
+.kv dt { color: var(--text-3); }
+.kv dd { margin: 0; }
+.device-list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.device-list li { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.account-form progress, .admin progress { width: 100%; height: 0.5rem; accent-color: var(--cyan); }
+.account-form input[type="text"], .admin input[type="search"], .admin input[type="number"], .admin select {
+  padding: 0.5rem 0.75rem; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-field); color: var(--text); font: inherit;
+}
+.danger-zone { border-color: rgba(240, 49, 72, 0.45); }
+.admin .account-card.admin-card { max-width: 72rem; }
+.admin section { margin: 1.5rem 0; }
+.admin .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0.5rem; margin: 0.5rem 0; }
+.admin .tiles div { padding: 0.625rem 0.75rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: rgba(6, 15, 28, 0.6); }
+.admin .tiles dt { font-size: 0.75rem; color: var(--text-3); }
+.admin .tiles dd { margin: 0; font-size: 1.25rem; font-weight: 700; }
+.table-wrap { overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.admin-table th, .admin-table td { padding: 0.5rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.admin-table th { color: var(--text-3); font-weight: 600; }
+.admin-table td .link-button { margin-right: 0.5rem; }
+.badge-off { color: var(--down); }
+/* Un élément masqué le reste, même s'il a un affichage défini (formulaires du compte). */
+[hidden] { display: none !important; }
+/* Téléphone : chaque ligne des tableaux d'administration devient une fiche. */
+@media (max-width: 640px) {
+  .admin-table thead { display: none; }
+  .admin-table tr { display: block; padding: 0.75rem 0; border-bottom: 1px solid var(--border-strong); }
+  .admin-table td { display: block; padding: 0.2rem 0; border: 0; }
+  .admin-table td:first-child { font-weight: 700; color: var(--text); }
+  .admin-table td[data-label]::before { content: attr(data-label) " : "; color: var(--text-3); }
+}

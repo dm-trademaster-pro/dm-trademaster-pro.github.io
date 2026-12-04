@@ -1,0 +1,149 @@
+// DM TradeMaster Pro — page « Mon compte » (phase 6B.7) : licence, sauvegardes en ligne,
+// appareils (renommer, libérer), export JSON, lien de téléchargement, suppression du compte.
+// Tout passe par la session du membre : la base ne lui montre que ses propres données.
+(function () {
+  'use strict'
+
+  var S = window.DMSession
+  var form = document.getElementById('form-connexion')
+  var space = document.getElementById('espace')
+  if (!S || !form || !space) return
+
+  var PLANS = { gratuit: 'Gratuit', starter: 'Starter', professional: 'Professional', enterprise: 'Enterprise' }
+  var STATUS = { active: 'Active', suspended: 'Suspendue', revoked: 'Révoquée' }
+
+  function field(name) { return space.querySelector('[data-field="' + name + '"]') }
+  function say(root, text, ok) {
+    var box = root.querySelector('[data-message]')
+    if (!box) return
+    box.textContent = text
+    box.className = 'form-message ' + (ok ? 'is-ok' : 'is-error')
+  }
+  function number(n) { return Number(n || 0).toLocaleString('fr-FR') }
+  function day(iso) {
+    return iso ? new Date(iso).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) : '—'
+  }
+
+  function show(signedIn) {
+    form.hidden = signedIn
+    space.hidden = !signedIn
+  }
+
+  function load() {
+    return S.current().then(function (session) {
+      if (!session) { show(false); return }
+      show(true)
+      field('email').textContent = session.email || ''
+      S.call('GET', '/rest/v1/licenses?select=status,plan_id,plans(label,max_devices,offline_days)')
+        .then(function (rows) {
+          var l = rows && rows[0]
+          if (!l) return
+          field('plan').textContent = (l.plans && l.plans.label) || PLANS[l.plan_id] || l.plan_id
+          field('status').textContent = STATUS[l.status] || l.status
+          field('max-devices').textContent = l.plans ? String(l.plans.max_devices) : '—'
+          field('offline').textContent = l.plans ? l.plans.offline_days + ' jours sans Internet' : '—'
+        }).catch(function (e) { say(space, e.message, false) })
+      S.rpc('my_backup_usage').then(function (rows) {
+        var u = rows && rows[0]
+        if (!u) return
+        field('usage').textContent = 'Sauvegardes en ligne : ' + number(u.online_drawings) + ' / ' +
+          number(u.max_online_drawings) + ' — il vous reste ' + number(u.remaining) +
+          ' (dont ' + number(u.in_trash) + ' dans la corbeille)'
+        var bar = field('usage-bar')
+        bar.max = Math.max(u.max_online_drawings, 1)
+        bar.value = u.online_drawings
+      }).catch(function () {})
+      devices()
+    })
+  }
+
+  function devices() {
+    S.call('GET', '/rest/v1/devices?select=device_id,name,platform,last_seen,revoked_at&order=last_seen.desc')
+      .then(function (rows) {
+        var list = field('devices')
+        list.textContent = ''
+        if (!rows || rows.length === 0) {
+          var empty = document.createElement('li')
+          empty.textContent = 'Aucun appareil enregistré pour l’instant (il apparaît après la première connexion du logiciel).'
+          list.appendChild(empty)
+          return
+        }
+        rows.forEach(function (d) {
+          var item = document.createElement('li')
+          var text = document.createElement('span')
+          text.textContent = (d.name || 'Appareil') + ' — dernière utilisation ' + day(d.last_seen) +
+            (d.revoked_at ? ' — retiré par l’administration' : '')
+          item.appendChild(text)
+          var rename = document.createElement('button')
+          rename.type = 'button'
+          rename.className = 'link-button'
+          rename.textContent = 'Renommer'
+          rename.addEventListener('click', function () {
+            var name = window.prompt('Nouveau nom de cet appareil :', d.name || '')
+            if (!name) return
+            S.call('PATCH', '/rest/v1/devices?device_id=eq.' + encodeURIComponent(d.device_id),
+              { name: name.trim().slice(0, 60) }).then(devices, function (e) { say(space, e.message, false) })
+          })
+          item.appendChild(rename)
+          if (!d.revoked_at) {
+            var free = document.createElement('button')
+            free.type = 'button'
+            free.className = 'link-button'
+            free.textContent = 'Libérer'
+            free.addEventListener('click', function () {
+              if (!window.confirm('Libérer « ' + (d.name || 'Appareil') + ' » ? Il devra se reconnecter pour être utilisé.')) return
+              S.rpc('remove_my_device', { p_device: d.device_id }).then(function () {
+                say(space, 'Appareil libéré.', true)
+                devices()
+              }, function (e) { say(space, e.message, false) })
+            })
+            item.appendChild(free)
+          }
+          list.appendChild(item)
+        })
+      }).catch(function (e) { say(space, e.message, false) })
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault()
+    var email = form.email.value.trim()
+    var password = form.password.value
+    form.password.value = ''
+    S.signIn(email, password).then(load, function (e) { say(form, e.message, false) })
+  })
+
+  space.addEventListener('click', function (event) {
+    var action = event.target && event.target.getAttribute && event.target.getAttribute('data-action')
+    if (action === 'sign-out') { S.signOut(); show(false) }
+    if (action === 'export') {
+      Promise.all([
+        S.call('GET', '/rest/v1/analyses?select=*&order=symbol'),
+        S.call('GET', '/rest/v1/drawings?select=*&order=symbol'),
+      ]).then(function (parts) {
+        var blob = new Blob([JSON.stringify({
+          format: 'dm-trademaster-analyses-en-ligne', version: 1,
+          exported_at: new Date().toISOString(), analyses: parts[0], drawings: parts[1],
+        }, null, 2)], { type: 'application/json' })
+        var link = document.createElement('a')
+        link.href = URL.createObjectURL(blob)
+        link.download = 'analyses-dm-trademaster-en-ligne.json'
+        link.click()
+        URL.revokeObjectURL(link.href)
+        say(space, 'Export enregistré dans vos téléchargements.', true)
+      }, function (e) { say(space, e.message, false) })
+    }
+    if (action === 'delete') {
+      if (document.getElementById('confirmation').value !== 'SUPPRIMER') {
+        say(space, 'Tapez SUPPRIMER pour confirmer.', false)
+        return
+      }
+      S.rpc('delete_my_account').then(function () {
+        S.signOut()
+        show(false)
+        say(form, 'Compte supprimé. Les analyses de vos PC sont conservées sur ces PC.', true)
+      }, function (e) { say(space, e.message, false) })
+    }
+  })
+
+  load()
+})()
