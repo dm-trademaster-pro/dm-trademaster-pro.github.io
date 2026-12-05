@@ -101,7 +101,7 @@ window.DM_EN = {
   'r5.t': 'Credential security', 'r5.p': 'Credentials protected by the Windows credential vault, masked logs.',
   'r6.t': 'Windows desktop application', 'r6.p': 'Dedicated window, controlled start-up and shutdown, measured performance.',
   'r6b.t': 'DM account and synchronisation', 'r6b.p': 'DM account, licence, analyses and drawings backed up online and found again on your other PCs.',
-  'r7.t': 'DM SMC indicator', 'r7.p': 'DM’s Smart Money Concepts analysis engine.',
+  'r7.t': 'EMA DM indicator', 'r7.p': 'The EMA DM indicator, identical to MetaTrader 5, settings found on your PCs.',
   'r8.t': 'Accounts and risk management', 'r8.p': 'Reading your accounts, position size calculation.',
   'r9.t': 'Orders and backtesting', 'r9.p': 'Orders always confirmed by you, strategy testing on history, DM economic calendar.',
   'r10.t': 'First Windows version', 'r10.p': 'Windows installer and validation by the DM community.',
