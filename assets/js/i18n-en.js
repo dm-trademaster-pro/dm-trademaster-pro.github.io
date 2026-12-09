@@ -133,6 +133,7 @@ window.DM_EN = {
   'foot.risk': 'Risk warning',
   'foot.riskText': 'Trading leveraged products (forex, CFDs, synthetic indices, cryptocurrencies) involves a high risk of losing capital and is not suitable for all investors. The information on this site does not constitute investment advice.',
   'foot.country': 'Benin',
+  'foot.owner': 'DM community',
   // Legal pages and 404
   'title.privacy': 'Privacy policy — DM TradeMaster Pro',
   'title.legal': 'Legal notice — DM TradeMaster Pro',
