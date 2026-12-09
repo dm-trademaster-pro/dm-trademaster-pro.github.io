@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Sécurité : aucun script, style, image ou police venant d’un autre site ; seule connexion
-       sortante : le service de comptes DM (Supabase), pour cette page de compte. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://ssqbglsqgksjcvwoxylg.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <!-- Sécurité : aucun script, style, image ou police venant d’un autre site ; connexions
+       sortantes : le service de comptes DM (Supabase) et la liste publique des versions (GitHub). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://ssqbglsqgksjcvwoxylg.supabase.co https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
   <title>Télécharger DM TradeMaster Pro — DM TradeMaster Pro</title>
@@ -45,9 +45,58 @@
     <div class="container"><article class="account-card">
 <span class="eyebrow">Membres DM</span>
 <h1>Télécharger DM TradeMaster Pro</h1>
-<p><strong>Bientôt disponible.</strong> L’installateur pour Windows sera publié ici (phase 10 du projet).</p>
-<p>Le logiciel demande toujours votre compte DM au premier lancement : la protection est le compte et la licence, pas ce lien.</p>
-<p><a class="btn btn-ghost" href="mon-compte.html">Retour à mon compte</a></p>
+
+<div id="hors-connexion">
+  <p>Le téléchargement est réservé aux membres de la communauté DM. Connectez-vous d’abord à votre compte DM.</p>
+  <p><a class="btn btn-primary" href="mon-compte.html">Me connecter à mon compte</a> <a class="btn btn-ghost" href="inscription.html">Créer un compte</a></p>
+</div>
+
+<div id="telechargement" hidden>
+  <p>Connecté : <strong data-field="email"></strong></p>
+  <p data-message class="form-message" aria-live="polite"></p>
+  <section class="account-form" aria-labelledby="t-version">
+    <h2 id="t-version">DM TradeMaster Pro pour Windows</h2>
+    <dl class="kv" data-field="details" hidden>
+      <dt>Version</dt><dd data-field="version">—</dd>
+      <dt>Publiée le</dt><dd data-field="date">—</dd>
+      <dt>Fichier</dt><dd data-field="name">—</dd>
+      <dt>Taille</dt><dd data-field="size">—</dd>
+      <dt>Empreinte SHA-256</dt><dd><code class="sha" data-field="sha">—</code></dd>
+    </dl>
+    <p><a class="btn btn-primary" data-field="download" href="#" hidden rel="noopener">Télécharger l’installateur</a></p>
+    <p class="form-help">Windows 10 (version 1809 ou plus récente) ou Windows 11, 64 bits. Aucun droit administrateur n’est nécessaire. Au premier lancement, connectez-vous avec ce même compte DM : la licence est vérifiée par le serveur DM.</p>
+  </section>
+
+  <section class="account-form" aria-labelledby="t-smartscreen">
+    <h2 id="t-smartscreen">Si Windows affiche « Windows a protégé votre ordinateur »</h2>
+    <p>L’installateur n’est pas encore signé numériquement (la signature est payante) : Windows SmartScreen le signale comme « éditeur inconnu ». Ce n’est pas un virus. Pour continuer :</p>
+    <div class="smartscreen" role="img" aria-label="Fenêtre SmartScreen : cliquer sur Informations complémentaires, puis sur Exécuter quand même">
+      <p class="smartscreen-title">Windows a protégé votre ordinateur</p>
+      <p>Microsoft Defender SmartScreen a empêché le démarrage d’une application non reconnue…</p>
+      <p><span class="smartscreen-link">Informations complémentaires</span> <span class="smartscreen-step">1</span></p>
+      <p class="smartscreen-buttons"><span class="smartscreen-btn">Exécuter quand même <span class="smartscreen-step">2</span></span><span class="smartscreen-btn is-ghost">Ne pas exécuter</span></p>
+    </div>
+    <ol>
+      <li>cliquez sur <strong>Informations complémentaires</strong> ;</li>
+      <li>vérifiez que le fichier est bien <strong>DM-TRADEMASTER-PRO-Setup-….exe</strong> (éditeur : « Éditeur inconnu ») ;</li>
+      <li>cliquez sur <strong>Exécuter quand même</strong>.</li>
+    </ol>
+  </section>
+
+  <section class="account-form" aria-labelledby="t-verifier">
+    <h2 id="t-verifier">Vérifier le fichier (facultatif, recommandé)</h2>
+    <p>L’empreinte SHA-256 prouve que le fichier n’a pas été modifié. Dans PowerShell, dans le dossier Téléchargements :</p>
+    <pre><code>Get-FileHash .\DM-TRADEMASTER-PRO-Setup-*.exe -Algorithm SHA256</code></pre>
+    <p class="form-help">Le résultat doit être identique à l’empreinte affichée ci-dessus (majuscules ou minuscules, peu importe). Sinon, n’installez pas le fichier et prévenez la communauté DM.</p>
+  </section>
+
+  <section class="account-form" aria-labelledby="t-apres">
+    <h2 id="t-apres">Mises à jour et désinstallation</h2>
+    <p>Pour mettre à jour, installez la nouvelle version par-dessus l’ancienne : vos analyses, dessins et réglages sont conservés (ils sont rangés à part, dans votre dossier Windows). Pour désinstaller : Paramètres Windows › Applications › DM TRADEMASTER PRO ; vos données ne sont supprimées que si vous le demandez.</p>
+    <p class="form-help">Votre licence permet un nombre limité d’appareils : si la limite est atteinte, libérez un ancien appareil depuis le logiciel ou depuis <a href="mon-compte.html">Mon compte</a>.</p>
+  </section>
+  <p><a class="btn btn-ghost" href="mon-compte.html">Retour à mon compte</a></p>
+</div>
     </article></div>
   </main>
   <footer class="site-footer">
@@ -64,5 +113,7 @@
   </footer>
   <script src="assets/js/i18n-en.js" defer></script>
   <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/dm-session.js" defer></script>
+  <script src="assets/js/telecharger.js" defer></script>
 </body>
 </html>

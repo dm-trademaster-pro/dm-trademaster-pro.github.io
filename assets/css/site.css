@@ -369,3 +369,15 @@ main > section:not(.hero) { content-visibility: auto; contain-intrinsic-size: au
   .admin-table td:first-child { font-weight: 700; color: var(--text); }
   .admin-table td[data-label]::before { content: attr(data-label) " : "; color: var(--text-3); }
 }
+
+/* Page « Télécharger » (phase 10) : empreinte et aide SmartScreen dessinée (aucune capture). */
+.sha { word-break: break-all; font-size: 0.8125rem; color: var(--text-2); }
+.account pre { margin: 0; padding: 0.75rem 1rem; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-field); color: var(--text); }
+.smartscreen { max-width: 30rem; padding: 1.25rem 1.25rem 1rem; border-radius: var(--radius-sm); background: var(--accent-deep); color: var(--text); font-size: 0.875rem; }
+.smartscreen p { margin: 0 0 0.75rem; }
+.smartscreen-title { font-size: 1.125rem; font-weight: 600; }
+.smartscreen-link { text-decoration: underline; font-weight: 600; }
+.smartscreen-buttons { display: flex; gap: 0.5rem; justify-content: flex-end; margin-bottom: 0 !important; }
+.smartscreen-btn { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.375rem 0.75rem; border: 1px solid var(--text); font-weight: 600; }
+.smartscreen-btn.is-ghost { opacity: 0.75; }
+.smartscreen-step { display: inline-grid; place-items: center; width: 1.375rem; height: 1.375rem; border-radius: 50%; background: var(--demo); color: var(--bg-gap); font-size: 0.75rem; font-weight: 800; }
