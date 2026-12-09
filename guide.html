@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Sécurité : aucun script, style, image ou police venant d’un autre site ; aucun envoi de
+       formulaire ; aucune connexion sortante (le site ne collecte rien). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Guide de l’utilisateur — DM TradeMaster Pro</title>
+  <meta name="description" content="Installer, utiliser, mettre à jour et désinstaller DM TradeMaster Pro sur Windows : licence, sources de prix, dessins, garde-fous des ordres, sauvegardes.">
+  <meta name="theme-color" content="#00050d">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://dm-trademaster-pro.github.io/guide.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Guide de l’utilisateur — DM TradeMaster Pro">
+  <meta property="og:url" content="https://dm-trademaster-pro.github.io/guide.html">
+  <meta property="og:image" content="https://dm-trademaster-pro.github.io/assets/img/og-image.png?v=20261201">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="icon" href="assets/img/favicon-64.png" type="image/png">
+  <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-title-key="title.guide">
+  <a class="skip" href="#contenu" data-i18n="skip">Aller au contenu</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.label">
+      <a class="brand" href="./" aria-label="DM TradeMaster Pro, accueil" data-i18n-attr="aria-label:brand.home">
+        <img src="assets/img/dm-logo-80.png" width="40" height="40" alt="">
+        <span>DM TradeMaster <b>Pro</b></span>
+      </a>
+      <ul class="nav-links" style="display:flex;position:static;flex-direction:row;background:none;border:0;padding:0">
+        <li><a href="./" data-i18n="nav.back">Retour à l’accueil</a></li>
+        <li class="lang-item"><div class="lang" role="group" aria-label="Langue" data-i18n-attr="aria-label:nav.lang">
+          <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="contenu" class="legal guide">
+    <div class="container"><article>
+      <div data-lang-block="fr">
+<span class="eyebrow">DM TradeMaster Pro · Windows</span>
+<h1>Guide de l’utilisateur</h1>
+<p class="updated">Dernière mise à jour&nbsp;: 9 décembre 2026 · version 0.1.2</p>
+<p class="risk-banner" role="note"><strong>Le trading comporte un risque de perte en capital. DM TradeMaster Pro est un outil d’analyse et d’aide à la décision, pas un conseil financier&nbsp;: vous restez seul responsable de chaque ordre que vous confirmez.</strong></p>
+<nav class="toc" aria-label="Sommaire du guide">
+<ol>
+<li><a href="#fr-avoir">Ce qu’il faut avoir</a></li>
+<li><a href="#fr-installer">Télécharger et installer</a></li>
+<li><a href="#fr-lancement">Premier lancement et licence</a></li>
+<li><a href="#fr-sources">Sources de prix et identifiants</a></li>
+<li><a href="#fr-graphiques">Graphiques</a></li>
+<li><a href="#fr-dessins">Dessins, modèles et alertes</a></li>
+<li><a href="#fr-ordres">Risque, ordres et garde-fous</a></li>
+<li><a href="#fr-backtest">Backtest</a></li>
+<li><a href="#fr-sauvegarde">Sauvegarde de vos données</a></li>
+<li><a href="#fr-maj">Mettre à jour</a></li>
+<li><a href="#fr-aide">Journaux et aide</a></li>
+<li><a href="#fr-desinstaller">Désinstaller</a></li>
+</ol>
+</nav>
+
+<h2 id="fr-avoir">1. Ce qu’il faut avoir</h2>
+<ul>
+<li>Windows 10 (version 1809 ou plus récente) ou Windows 11, 64 bits.</li>
+<li>Un <strong>compte DM</strong> avec une licence active (<a href="inscription.html">Créer un compte</a>).</li>
+<li>Internet pour la première connexion. Ensuite, le logiciel fonctionne jusqu’à 30 jours hors ligne.</li>
+<li>Facultatif&nbsp;: un compte chez un courtier cTrader, ou MetaTrader&nbsp;5 installé sur le PC.</li>
+</ul>
+<p>Aucun droit administrateur n’est demandé.</p>
+
+<h2 id="fr-installer">2. Télécharger et installer</h2>
+<ol>
+<li>Connectez-vous, puis ouvrez <a href="telecharger.html">Télécharger</a>. La page affiche la version, la taille et l’<strong>empreinte SHA-256</strong> de l’installateur.</li>
+<li>Téléchargez <code>DM-TRADEMASTER-PRO-Setup-&lt;version&gt;.exe</code>.</li>
+<li>(Conseillé) Vérifiez que le fichier n’a pas été modifié&nbsp;: dans le dossier Téléchargements, clic droit › «&nbsp;Ouvrir dans le terminal&nbsp;», puis tapez&nbsp;:
+<pre><code>Get-FileHash .\DM-TRADEMASTER-PRO-Setup-*.exe -Algorithm SHA256</code></pre>
+Le résultat doit être <strong>exactement</strong> l’empreinte affichée sur le site. Sinon, ne lancez pas le fichier et écrivez-nous.</li>
+<li>Double-cliquez sur l’installateur.</li>
+</ol>
+<h3>L’avertissement «&nbsp;Windows a protégé votre ordinateur&nbsp;»</h3>
+<p>Le logiciel n’est pas encore signé par un certificat payant&nbsp;: Windows (SmartScreen) affiche donc un écran bleu. C’est normal pour un logiciel récent et peu diffusé.</p>
+<ul>
+<li>Cliquez sur <strong>«&nbsp;Informations complémentaires&nbsp;»</strong>, puis sur <strong>«&nbsp;Exécuter quand même&nbsp;»</strong>.</li>
+<li>Ne le faites que pour un fichier téléchargé depuis ce site <strong>et</strong> dont l’empreinte est la bonne.</li>
+</ul>
+<h3>Pendant l’installation</h3>
+<ul>
+<li>Lisez le <strong>contrat de licence</strong>&nbsp;; l’installation demande «&nbsp;J’accepte&nbsp;».</li>
+<li>Un raccourci sur le Bureau est proposé.</li>
+<li>Si Windows ne contient pas le composant d’affichage <strong>WebView2</strong> (Windows 10 ancien), l’installateur l’indique avec le lien de Microsoft pour l’ajouter.</li>
+</ul>
+
+<h2 id="fr-lancement">3. Premier lancement et licence</h2>
+<ol>
+<li>L’écran de démarrage DM s’affiche quelques secondes pendant que le moteur local démarre.</li>
+<li>Connectez-vous avec votre compte DM.</li>
+<li><strong>Appareils</strong>&nbsp;: chaque licence accepte un nombre limité d’appareils. Si la limite est atteinte, l’écran «&nbsp;Licence DM&nbsp;» liste vos appareils&nbsp;: cliquez <strong>«&nbsp;Libérer&nbsp;»</strong> sur celui que vous n’utilisez plus (ou depuis <a href="mon-compte.html">Mon compte</a>). Réinstaller sur le même PC n’utilise pas d’appareil en plus.</li>
+</ol>
+<p>Le moteur du logiciel n’écoute que l’adresse locale de votre ordinateur&nbsp;: il n’est pas joignable depuis Internet.</p>
+<p>La barre de gauche donne accès à&nbsp;: <strong>Trading</strong>, <strong>Analyse</strong>, <strong>Backtest</strong>, <strong>Automatisation</strong>, <strong>Calendrier</strong>, <strong>Actualités</strong>, <strong>Comptes</strong>, <strong>Journaux</strong> et <strong>Réglages</strong>.</p>
+
+<h2 id="fr-sources">4. Sources de prix et identifiants</h2>
+<p>La source se choisit dans la barre du graphique.</p>
+<ul>
+<li><strong>Démo</strong>&nbsp;: des prix d’exemple, sans compte, pour découvrir le logiciel.</li>
+<li><strong>Deriv</strong>&nbsp;: prix publics.</li>
+<li><strong>cTrader</strong>&nbsp;: <em>Réglages › Courtier cTrader › Connecter</em>. La connexion se fait sur la page officielle de cTrader&nbsp;; DM ne voit jamais votre mot de passe. Plusieurs courtiers et comptes peuvent être ajoutés, puis choisis dans la barre d’état en bas.</li>
+<li><strong>MetaTrader&nbsp;5</strong> (facultatif)&nbsp;: <em>Réglages › MetaTrader&nbsp;5</em>. MT5 doit être installé sur ce PC&nbsp;; avec plusieurs terminaux, la barre d’état permet de passer de l’un à l’autre.</li>
+</ul>
+<p>Les jetons et identifiants sont gardés dans le <strong>coffre de Windows</strong>, jamais dans un fichier lisible. <em>Réglages › Comptes et identifiants</em> permet de les voir et de les retirer.</p>
+
+<h2 id="fr-graphiques">5. Graphiques</h2>
+<ul>
+<li>Toutes les unités de temps, de 1&nbsp;seconde à 12&nbsp;mois.</li>
+<li>Plusieurs types de graphique, thèmes et modèles&nbsp;; la roue dentée de la barre du graphique ouvre les <strong>Paramètres du graphique</strong> (couleurs, échelles, taille du compte à rebours…).</li>
+<li><strong>Mosaïque</strong>&nbsp;: plusieurs graphiques à la fois, chacun avec sa propre source.</li>
+<li><strong>Aller à</strong> (icône calendrier en bas à gauche, ou Alt+G)&nbsp;: se placer sur une date.</li>
+<li>Les indicateurs et la lecture de structure (Smart Money Concepts) sont des <strong>aides à la lecture</strong>, pas des signaux d’achat ou de vente.</li>
+</ul>
+
+<h2 id="fr-dessins">6. Dessins, modèles et alertes</h2>
+<ul>
+<li>La barre verticale à gauche du graphique regroupe les outils&nbsp;: lignes, flèches, formes, canaux, fourches, Fibonacci, Gann, pinceaux, texte, zones.</li>
+<li>Chaque dessin est <strong>enregistré automatiquement</strong> sur le PC.</li>
+<li><strong>Modèles d’outils</strong>&nbsp;: dans les réglages d’un dessin, bouton «&nbsp;Modèles&nbsp;». Avec la sauvegarde en ligne activée, vos modèles vous suivent sur tous vos PC en quelques secondes.</li>
+<li><strong>Alertes</strong>&nbsp;: cloche de la barre du graphique, ou Alt+A. Une alerte peut porter sur le prix, un indicateur ou un dessin, avec un son et un message.</li>
+</ul>
+
+<h2 id="fr-ordres">7. Risque, ordres et garde-fous</h2>
+<ul>
+<li><strong>Le logiciel ne passe jamais d’ordre tout seul.</strong> Chaque ordre passe par un ticket, un aperçu (taille, risque, stop) et une <strong>confirmation explicite</strong>. Une confirmation n’envoie qu’un seul ordre.</li>
+<li>Le calcul du risque propose une taille de position à partir du montant que vous acceptez de perdre&nbsp;; il bloque l’ordre, avec la raison, si une règle n’est pas respectée.</li>
+<li><em>Réglages › Sécurité des ordres</em>&nbsp;: vos limites.</li>
+<li><strong>Arrêt d’urgence</strong> (bouton rouge)&nbsp;: arrête tout de suite les envois d’ordres depuis DM.</li>
+<li>Commencez <strong>toujours sur un compte démo</strong> de votre courtier.</li>
+<li>L’<strong>Automatisation</strong> propose des idées selon vos règles&nbsp;; elle n’envoie jamais d’ordre.</li>
+</ul>
+
+<h2 id="fr-backtest">8. Backtest</h2>
+<p>L’écran <strong>Backtest</strong> rejoue une stratégie sur l’historique. Ses résultats sont marqués <strong>«&nbsp;SIMULÉ&nbsp;»</strong>&nbsp;: ils ne garantissent aucun résultat futur (frais, écarts et glissements réels diffèrent).</p>
+
+<h2 id="fr-sauvegarde">9. Sauvegarde de vos données</h2>
+<p>Vos données restent sur votre PC, dans <code>%LOCALAPPDATA%\DM TRADEMASTER PRO</code> (dossiers <code>data</code> et <code>logs</code>), et pas dans le dossier du programme&nbsp;: une mise à jour ou une désinstallation ne les touche pas, sauf si vous le demandez.</p>
+<ul>
+<li><strong>Copie quotidienne automatique</strong> de vos analyses (les 7 derniers jours).</li>
+<li><strong>Copie avant chaque mise à jour</strong> qui modifie la base de vos analyses, gardée tant que vous ne la supprimez pas.</li>
+<li><strong>Sauvegarde en ligne</strong> (facultative)&nbsp;: <em>Réglages › Sauvegarde en ligne › Activer</em>. Vos analyses, réglages d’indicateurs et modèles d’outils vous suivent alors sur vos autres PC. «&nbsp;Mes sauvegardes&nbsp;» offre une corbeille de 30 jours, 20 versions par dessin et un export.</li>
+</ul>
+
+<h2 id="fr-maj">10. Mettre à jour</h2>
+<p>Quand une nouvelle version est publiée, une carte <strong>«&nbsp;Mise à jour disponible&nbsp;»</strong> s’affiche en bas à droite (le logiciel vérifie au démarrage puis toutes les 6 heures).</p>
+<ol>
+<li>Cliquez <strong>«&nbsp;Télécharger la mise à jour&nbsp;»</strong>&nbsp;: la page de téléchargement s’ouvre.</li>
+<li>Téléchargez le nouvel installateur et vérifiez son empreinte (section 2).</li>
+<li>Lancez-le&nbsp;: il ferme DM s’il est ouvert et installe <strong>par-dessus</strong> l’ancienne version. Vos dessins, réglages, alertes et journaux sont gardés.</li>
+</ol>
+<p>Rien ne s’installe tout seul&nbsp;: c’est toujours vous qui lancez l’installateur. Les PC en version 0.1.0 n’ont pas encore la carte&nbsp;: installez une version plus récente une fois à la main.</p>
+<p><strong>Revenir à une version plus ancienne</strong>&nbsp;: si la nouvelle version a modifié la base de vos analyses, l’ancienne refuse de l’ouvrir (pour ne rien abîmer) et l’explique. Réinstallez alors la dernière version, ou écrivez-nous&nbsp;: la copie faite avant la mise à jour permet de revenir en arrière.</p>
+
+<h2 id="fr-aide">11. Journaux et aide</h2>
+<ul>
+<li>L’écran <strong>Journaux</strong> montre ce que le logiciel a fait (connexions, lectures de compte, ordres confirmés, erreurs).</li>
+<li>En cas de problème, cliquez <strong>«&nbsp;Exporter les journaux&nbsp;»</strong> (proposé à côté des erreurs) et envoyez le fichier à <a href="mailto:dmtrademasterpro@gmail.com">dmtrademasterpro@gmail.com</a> avec l’<strong>identifiant d’incident</strong> affiché. Les journaux ne contiennent ni mot de passe ni jeton.</li>
+</ul>
+
+<h2 id="fr-desinstaller">12. Désinstaller</h2>
+<p><em>Paramètres Windows › Applications › DM TRADEMASTER PRO › Désinstaller.</em> À la question «&nbsp;Supprimer aussi vos données&nbsp;?&nbsp;»&nbsp;:</p>
+<ul>
+<li><strong>Non</strong>&nbsp;: vos données restent&nbsp;; une réinstallation les retrouve.</li>
+<li><strong>Oui</strong>&nbsp;: vos analyses, réglages et journaux sur ce PC sont effacés. Ce qui est dans la sauvegarde en ligne reste dans votre compte.</li>
+</ul>
+<p>Pensez à <strong>libérer l’appareil</strong> (<a href="mon-compte.html">Mon compte</a> › Appareils) si vous quittez ce PC.</p>
+</div>
+
+      <div data-lang-block="en" lang="en">
+<span class="eyebrow">DM TradeMaster Pro · Windows</span>
+<p class="h1" role="heading" aria-level="1">User guide</p>
+<p class="updated">Last updated: 9 December 2026 · version 0.1.2</p>
+<p class="risk-banner" role="note"><strong>Trading involves a risk of losing capital. DM TradeMaster Pro is an analysis and decision-support tool, not financial advice: you alone are responsible for every order you confirm.</strong></p>
+<p>The software itself is in French. Screen and button names are given below in French, with their meaning.</p>
+<nav class="toc" aria-label="Guide contents">
+<ol>
+<li><a href="#en-need">What you need</a></li>
+<li><a href="#en-install">Download and install</a></li>
+<li><a href="#en-first">First start and licence</a></li>
+<li><a href="#en-sources">Price sources and credentials</a></li>
+<li><a href="#en-charts">Charts</a></li>
+<li><a href="#en-drawings">Drawings, templates and alerts</a></li>
+<li><a href="#en-orders">Risk, orders and safeguards</a></li>
+<li><a href="#en-backtest">Backtest</a></li>
+<li><a href="#en-backup">Backing up your data</a></li>
+<li><a href="#en-update">Updating</a></li>
+<li><a href="#en-help">Logs and help</a></li>
+<li><a href="#en-uninstall">Uninstalling</a></li>
+</ol>
+</nav>
+
+<h2 id="en-need">1. What you need</h2>
+<ul>
+<li>Windows 10 (version 1809 or later) or Windows 11, 64-bit.</li>
+<li>A <strong>DM account</strong> with an active licence (<a href="inscription.html">Create an account</a>).</li>
+<li>Internet for the first sign-in. After that, the software works up to 30 days offline.</li>
+<li>Optional: an account with a cTrader broker, or MetaTrader&nbsp;5 installed on the PC.</li>
+</ul>
+<p>No administrator rights are required.</p>
+
+<h2 id="en-install">2. Download and install</h2>
+<ol>
+<li>Sign in, then open <a href="telecharger.html">Download</a>. The page shows the version, size and <strong>SHA-256 fingerprint</strong> of the installer.</li>
+<li>Download <code>DM-TRADEMASTER-PRO-Setup-&lt;version&gt;.exe</code>.</li>
+<li>(Recommended) Check that the file has not been altered: in the Downloads folder, right-click › “Open in Terminal”, then type:
+<pre><code>Get-FileHash .\DM-TRADEMASTER-PRO-Setup-*.exe -Algorithm SHA256</code></pre>
+The result must be <strong>exactly</strong> the fingerprint shown on the site. Otherwise, do not run the file and write to us.</li>
+<li>Double-click the installer.</li>
+</ol>
+<h3>The “Windows protected your PC” warning</h3>
+<p>The software is not yet signed with a paid certificate, so Windows (SmartScreen) shows a blue screen. This is normal for new, little-distributed software.</p>
+<ul>
+<li>Click <strong>“More info”</strong>, then <strong>“Run anyway”</strong>.</li>
+<li>Only do this for a file downloaded from this site <strong>and</strong> whose fingerprint matches.</li>
+</ul>
+<h3>During installation</h3>
+<ul>
+<li>Read the <strong>licence agreement</strong>; installation requires “J’accepte” (I accept).</li>
+<li>A desktop shortcut is offered.</li>
+<li>If Windows lacks the <strong>WebView2</strong> display component (old Windows 10), the installer says so with Microsoft’s link to add it.</li>
+</ul>
+
+<h2 id="en-first">3. First start and licence</h2>
+<ol>
+<li>The DM start-up screen shows for a few seconds while the local engine starts.</li>
+<li>Sign in with your DM account.</li>
+<li><strong>Devices</strong>: each licence accepts a limited number of devices. If the limit is reached, the “Licence DM” screen lists your devices: click <strong>“Libérer”</strong> (release) on the one you no longer use (or from <a href="mon-compte.html">My account</a>). Reinstalling on the same PC does not use an extra device.</li>
+</ol>
+<p>The software’s engine only listens on your computer’s local address: it cannot be reached from the Internet.</p>
+<p>The left bar opens: <strong>Trading</strong>, <strong>Analyse</strong> (analysis), <strong>Backtest</strong>, <strong>Automatisation</strong> (automation), <strong>Calendrier</strong> (calendar), <strong>Actualités</strong> (news), <strong>Comptes</strong> (accounts), <strong>Journaux</strong> (logs) and <strong>Réglages</strong> (settings).</p>
+
+<h2 id="en-sources">4. Price sources and credentials</h2>
+<p>The source is chosen in the chart bar.</p>
+<ul>
+<li><strong>Démo</strong>: sample prices, no account, to discover the software.</li>
+<li><strong>Deriv</strong>: public prices.</li>
+<li><strong>cTrader</strong>: <em>Réglages › Courtier cTrader › Connecter</em>. Sign-in happens on cTrader’s official page; DM never sees your password. Several brokers and accounts can be added, then picked in the status bar at the bottom.</li>
+<li><strong>MetaTrader&nbsp;5</strong> (optional): <em>Réglages › MetaTrader&nbsp;5</em>. MT5 must be installed on this PC; with several terminals, the status bar switches between them.</li>
+</ul>
+<p>Tokens and credentials are kept in the <strong>Windows credential vault</strong>, never in a readable file. <em>Réglages › Comptes et identifiants</em> shows and removes them.</p>
+
+<h2 id="en-charts">5. Charts</h2>
+<ul>
+<li>Every timeframe, from 1&nbsp;second to 12&nbsp;months.</li>
+<li>Several chart types, themes and templates; the gear in the chart bar opens the <strong>chart settings</strong> (colours, scales, countdown size…).</li>
+<li><strong>Mosaïque</strong> (grid): several charts at once, each with its own source.</li>
+<li><strong>Aller à</strong> (go to; calendar icon bottom left, or Alt+G): jump to a date.</li>
+<li>Indicators and the structure reading (Smart Money Concepts) are <strong>reading aids</strong>, not buy or sell signals.</li>
+</ul>
+
+<h2 id="en-drawings">6. Drawings, templates and alerts</h2>
+<ul>
+<li>The vertical bar on the left of the chart holds the tools: lines, arrows, shapes, channels, pitchforks, Fibonacci, Gann, brushes, text, zones.</li>
+<li>Every drawing is <strong>saved automatically</strong> on the PC.</li>
+<li><strong>Tool templates</strong>: in a drawing’s settings, “Modèles” button. With online backup on, your templates follow you on all your PCs within seconds.</li>
+<li><strong>Alerts</strong>: bell in the chart bar, or Alt+A. An alert can watch the price, an indicator or a drawing, with a sound and a message.</li>
+</ul>
+
+<h2 id="en-orders">7. Risk, orders and safeguards</h2>
+<ul>
+<li><strong>The software never places an order on its own.</strong> Every order goes through a ticket, a preview (size, risk, stop) and an <strong>explicit confirmation</strong>. One confirmation sends one order only.</li>
+<li>The risk calculator suggests a position size from the amount you accept to lose; it blocks the order, with the reason, if a rule is broken.</li>
+<li><em>Réglages › Sécurité des ordres</em>: your limits.</li>
+<li><strong>Arrêt d’urgence</strong> (emergency stop, red button): immediately stops order sending from DM.</li>
+<li><strong>Always start on a demo account</strong> with your broker.</li>
+<li><strong>Automatisation</strong> suggests ideas from your rules; it never sends an order.</li>
+</ul>
+
+<h2 id="en-backtest">8. Backtest</h2>
+<p>The <strong>Backtest</strong> screen replays a strategy on history. Its results are marked <strong>“SIMULÉ”</strong> (simulated): they guarantee no future result (real fees, spreads and slippage differ).</p>
+
+<h2 id="en-backup">9. Backing up your data</h2>
+<p>Your data stays on your PC, in <code>%LOCALAPPDATA%\DM TRADEMASTER PRO</code> (<code>data</code> and <code>logs</code> folders), not in the program folder: an update or uninstall does not touch it unless you ask.</p>
+<ul>
+<li><strong>Automatic daily copy</strong> of your analyses (last 7 days).</li>
+<li><strong>Copy before every update</strong> that changes your analyses database, kept until you delete it.</li>
+<li><strong>Online backup</strong> (optional): <em>Réglages › Sauvegarde en ligne › Activer</em>. Your analyses, indicator settings and tool templates then follow you on your other PCs. “Mes sauvegardes” offers a 30-day bin, 20 versions per drawing and an export.</li>
+</ul>
+
+<h2 id="en-update">10. Updating</h2>
+<p>When a new version is published, a <strong>“Mise à jour disponible”</strong> (update available) card appears bottom right (checked at start-up, then every 6 hours).</p>
+<ol>
+<li>Click <strong>“Télécharger la mise à jour”</strong>: the download page opens.</li>
+<li>Download the new installer and check its fingerprint (section 2).</li>
+<li>Run it: it closes DM if open and installs <strong>over</strong> the old version. Your drawings, settings, alerts and logs are kept.</li>
+</ol>
+<p>Nothing installs on its own: you always run the installer. PCs on version 0.1.0 do not have the card yet: install a newer version once by hand.</p>
+<p><strong>Going back to an older version</strong>: if the new version changed your analyses database, the old one refuses to open it (so nothing is damaged) and explains why. Reinstall the latest version, or write to us: the copy made before the update allows going back.</p>
+
+<h2 id="en-help">11. Logs and help</h2>
+<ul>
+<li>The <strong>Journaux</strong> screen shows what the software did (connections, account readings, confirmed orders, errors).</li>
+<li>If something goes wrong, click <strong>“Exporter les journaux”</strong> (export logs, offered next to errors) and send the file to <a href="mailto:dmtrademasterpro@gmail.com">dmtrademasterpro@gmail.com</a> with the <strong>incident identifier</strong> shown. Logs contain no password and no token.</li>
+</ul>
+
+<h2 id="en-uninstall">12. Uninstalling</h2>
+<p><em>Windows Settings › Apps › DM TRADEMASTER PRO › Uninstall.</em> To the question “Supprimer aussi vos données&nbsp;?” (also delete your data?):</p>
+<ul>
+<li><strong>Non</strong> (no): your data stays; a reinstall finds it again.</li>
+<li><strong>Oui</strong> (yes): your analyses, settings and logs on this PC are erased. What is in the online backup stays in your account.</li>
+</ul>
+<p>Remember to <strong>release the device</strong> (<a href="mon-compte.html">My account</a> › Devices) if you leave this PC.</p>
+</div>
+    </article></div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <ul class="footer-links">
+        <li><a href="guide.html" data-i18n="foot.guide">Guide de l’utilisateur</a></li>
+        <li><a href="confidentialite.html" data-i18n="foot.privacy">Politique de confidentialité</a></li>
+        <li><a href="conditions-utilisation.html" data-i18n="foot.terms">Conditions d’utilisation</a></li>
+          <li><a href="mentions-legales.html" data-i18n="foot.legal">Mentions légales</a></li>
+        <li><a href="risques.html" data-i18n="foot.risk">Avertissement sur les risques</a></li>
+      </ul>
+      <p class="footer-risk" data-i18n="foot.riskText">Le trading de produits à effet de levier (forex, CFD, indices synthétiques, cryptomonnaies) comporte un risque élevé de perte en capital et ne convient pas à tous les investisseurs. Les informations de ce site ne constituent pas des conseils en investissement.</p>
+      <p class="footer-risk">© <span data-year>2026</span> <span data-i18n="foot.owner">Communauté DM</span> · <span data-i18n="foot.country">Bénin</span></p>
+    </div>
+  </footer>
+  <script src="assets/js/i18n-en.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>
