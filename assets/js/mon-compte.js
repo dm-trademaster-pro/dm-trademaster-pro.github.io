@@ -1,5 +1,6 @@
 // DM TradeMaster Pro — page « Mon compte » (phase 6B.7) : licence, sauvegardes en ligne,
-// appareils (renommer, libérer), export JSON, lien de téléchargement, suppression du compte.
+// appareils (renommer, libérer), export JSON, suppression des analyses en ligne (une ou toutes,
+// migration 0012), lien de téléchargement, suppression du compte.
 // Tout passe par la session du membre : la base ne lui montre que ses propres données.
 (function () {
   'use strict'
@@ -54,7 +55,54 @@
         bar.value = u.online_drawings
       }).catch(function () {})
       devices()
+      analyses()
     })
+  }
+
+  // Analyses sauvegardées en ligne (hors corbeille du logiciel) ; chacune peut être supprimée,
+  // ou toutes d'un coup. Seules les copies en ligne partent : les PC gardent les leurs.
+  function eraseOnline(id, question) {
+    if (!window.confirm(question)) return
+    S.rpc('delete_my_online_analyses', { p_analysis: id }).then(function (rows) {
+      var r = (rows && rows[0]) || { analyses: 0, drawings: 0 }
+      say(space, 'Supprimé en ligne : ' + number(r.analyses) + ' analyse(s) et ' + number(r.drawings) +
+        ' dessin(s). Les analyses de vos PC sont conservées.', true)
+      load()
+    }, function (e) { say(space, e.message, false) })
+  }
+
+  function analyses() {
+    S.call('GET', '/rest/v1/analyses?select=id,symbol,name,timeframe,updated_at&deleted_at=is.null&order=symbol,name')
+      .then(function (rows) {
+        var list = field('analyses')
+        var all = space.querySelector('[data-action="delete-analyses"]')
+        list.textContent = ''
+        all.hidden = !rows || rows.length === 0
+        if (!rows || rows.length === 0) {
+          var empty = document.createElement('li')
+          empty.textContent = 'Aucune analyse sauvegardée en ligne.'
+          list.appendChild(empty)
+          return
+        }
+        rows.forEach(function (a) {
+          var label = a.symbol + ' — ' + (a.name || 'Principale') + (a.timeframe ? ' (' + a.timeframe + ')' : '')
+          var item = document.createElement('li')
+          var text = document.createElement('span')
+          text.textContent = label + ' — modifiée le ' + day(a.updated_at)
+          item.appendChild(text)
+          var remove = document.createElement('button')
+          remove.type = 'button'
+          remove.className = 'link-button'
+          remove.textContent = 'Supprimer'
+          remove.setAttribute('aria-label', 'Supprimer en ligne l’analyse ' + label)
+          remove.addEventListener('click', function () {
+            eraseOnline(a.id, 'Supprimer définitivement la copie en ligne de « ' + label +
+              ' » et de ses dessins ? L’analyse reste sur vos PC.')
+          })
+          item.appendChild(remove)
+          list.appendChild(item)
+        })
+      }).catch(function (e) { say(space, e.message, false) })
   }
 
   function devices() {
@@ -131,6 +179,10 @@
         URL.revokeObjectURL(link.href)
         say(space, 'Export enregistré dans vos téléchargements.', true)
       }, function (e) { say(space, e.message, false) })
+    }
+    if (action === 'delete-analyses') {
+      eraseOnline(null, 'Supprimer définitivement TOUTES vos analyses en ligne et leurs dessins ' +
+        '(corbeille et historique compris) ? Les analyses de vos PC sont conservées.')
     }
     if (action === 'delete') {
       if (document.getElementById('confirmation').value !== 'SUPPRIMER') {

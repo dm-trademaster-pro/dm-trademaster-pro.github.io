@@ -73,6 +73,10 @@
     <progress data-field="usage-bar" max="1" value="0"></progress>
     <p class="form-help">Les dessins se gèrent dans le logiciel : Réglages › Sauvegarde en ligne (corbeille, historique, suppression).</p>
     <button class="btn btn-ghost" type="button" data-action="export">Exporter mes analyses en ligne (JSON)</button>
+    <h3 id="t-analyses">Mes analyses en ligne</h3>
+    <p class="form-help">Supprimer ici efface seulement les copies en ligne : les analyses enregistrées sur vos PC restent sur vos PC. Si la sauvegarde en ligne reste activée dans le logiciel, un dessin que vous modifiez ensuite est de nouveau sauvegardé. Exportez d’abord si vous voulez garder une copie.</p>
+    <ul class="device-list" data-field="analyses" aria-labelledby="t-analyses"></ul>
+    <button class="btn btn-ghost" type="button" data-action="delete-analyses" hidden>Supprimer toutes mes analyses en ligne</button>
   </section>
   <section class="account-form" aria-labelledby="t-appareils">
     <h2 id="t-appareils">Appareils</h2>
