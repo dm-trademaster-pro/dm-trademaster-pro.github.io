@@ -1,4 +1,5 @@
-// DM TradeMaster Pro — site vitrine : langue FR/EN, menu, apparitions, adresses de contact.
+// DM TradeMaster Pro — site vitrine : langue FR/EN, menu, apparitions, adresses de contact,
+// œil des champs mot de passe, lien « Administration » pour les administrateurs.
 // Aucune bibliothèque externe.
 (function () {
   'use strict'
@@ -43,6 +44,7 @@
       b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang))
     })
     try { localStorage.setItem('dm-site-lang', lang) } catch (e) { /* stockage indisponible */ }
+    labelEyes()
   }
   document.querySelectorAll('.lang button').forEach(function (b) {
     b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang')) })
@@ -98,4 +100,110 @@
     if (!link.hasAttribute('data-keep-text')) link.textContent = address
     link.setAttribute('href', 'mailto:' + address)
   })
+
+  /* ------------------------------------------------------------------ œil des mots de passe */
+  // Chaque champ mot de passe reçoit un bouton « œil » pour afficher ou masquer ce qui est tapé
+  // (création, saisie, nouveau mot de passe). Le champ redevient masqué à l'envoi du formulaire.
+  function labelEyes() {
+    var en = root.lang === 'en'
+    document.querySelectorAll('.pw-toggle').forEach(function (b) {
+      var shown = b.getAttribute('aria-pressed') === 'true'
+      b.setAttribute('aria-label', shown
+        ? (en ? 'Hide password' : 'Masquer le mot de passe')
+        : (en ? 'Show password' : 'Afficher le mot de passe'))
+      b.title = b.getAttribute('aria-label')
+    })
+  }
+  var SVG = 'http://www.w3.org/2000/svg'
+  function eyeIcon() {
+    var svg = document.createElementNS(SVG, 'svg')
+    svg.setAttribute('viewBox', '0 0 24 24')
+    svg.setAttribute('width', '20')
+    svg.setAttribute('height', '20')
+    svg.setAttribute('aria-hidden', 'true')
+    svg.setAttribute('focusable', 'false')
+    var eye = document.createElementNS(SVG, 'path')
+    eye.setAttribute('d', 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z')
+    var pupil = document.createElementNS(SVG, 'circle')
+    pupil.setAttribute('cx', '12')
+    pupil.setAttribute('cy', '12')
+    pupil.setAttribute('r', '3')
+    var slash = document.createElementNS(SVG, 'path')
+    slash.setAttribute('d', 'M4 4l16 16')
+    slash.setAttribute('class', 'pw-slash')
+    ;[eye, pupil, slash].forEach(function (n) { svg.appendChild(n) })
+    return svg
+  }
+  function hidePasswords(scope) {
+    scope.querySelectorAll('.pw-toggle[aria-pressed="true"]').forEach(function (b) {
+      var input = b.parentNode.querySelector('input')
+      if (input) input.type = 'password'
+      b.setAttribute('aria-pressed', 'false')
+    })
+    labelEyes()
+  }
+  document.querySelectorAll('input[type="password"]').forEach(function (input) {
+    if (input.closest('.pw-field')) return
+    var wrap = document.createElement('span')
+    wrap.className = 'pw-field'
+    input.parentNode.insertBefore(wrap, input)
+    wrap.appendChild(input)
+    input.classList.add('pw-input')
+    var button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'pw-toggle'
+    button.setAttribute('aria-pressed', 'false')
+    if (input.id) button.setAttribute('aria-controls', input.id)
+    button.appendChild(eyeIcon())
+    // Garder le curseur dans le champ : le bouton ne lui vole pas le focus à la souris.
+    button.addEventListener('mousedown', function (e) { e.preventDefault() })
+    button.addEventListener('click', function () {
+      var show = input.type === 'password'
+      var start = input.selectionStart
+      var end = input.selectionEnd
+      input.type = show ? 'text' : 'password'
+      button.setAttribute('aria-pressed', String(show))
+      labelEyes()
+      if (document.activeElement === input && start !== null) {
+        try { input.setSelectionRange(start, end) } catch (e) { /* type sans sélection */ }
+      }
+    })
+    wrap.appendChild(button)
+    var form = input.form
+    if (form && !form.hasAttribute('data-pw-watch')) {
+      form.setAttribute('data-pw-watch', '')
+      form.addEventListener('submit', function () { hidePasswords(form) }, true)
+      form.addEventListener('reset', function () { hidePasswords(form) })
+    }
+  })
+  labelEyes()
+
+  /* ------------------------------------------------------------------ accès administrateur */
+  // Lien « Administration » dans l'en-tête, montré seulement si la session de l'onglet a été
+  // reconnue comme administrateur par la base (DMSession.checkAdmin). Ce n'est qu'un raccourci :
+  // la page d'administration et chaque fonction de la base revérifient le rôle à chaque appel.
+  function isAdmin() {
+    try {
+      var s = JSON.parse(sessionStorage.getItem('dm-session') || 'null')
+      return !!(s && s.admin === true)
+    } catch (e) { return false }
+  }
+  function adminLink() {
+    var nav = document.querySelector('.nav-links')
+    if (!nav) return
+    var item = nav.querySelector('[data-admin-link]')
+    var here = /administration\.html$/.test(location.pathname)
+    if (!isAdmin() || here) { if (item) item.remove(); return }
+    if (item) return
+    item = document.createElement('li')
+    item.setAttribute('data-admin-link', '')
+    var a = document.createElement('a')
+    a.href = 'administration.html'
+    a.textContent = 'Administration'
+    item.appendChild(a)
+    var before = nav.querySelector('.nav-cta') || nav.querySelector('.lang-item')
+    nav.insertBefore(item, before)
+  }
+  window.addEventListener('dm-session', adminLink)
+  adminLink()
 })()
