@@ -35,6 +35,9 @@
       if (!session) { show(false); return }
       show(true)
       field('email').textContent = session.email || ''
+      // Accès à l'administration pour les comptes qui en ont le rôle (vérifié par la base).
+      var adminAccess = field('admin-access')
+      S.checkAdmin().then(function (yes) { adminAccess.hidden = !yes }, function () { adminAccess.hidden = true })
       S.call('GET', '/rest/v1/licenses?select=status,plan_id,plans(label,max_devices,offline_days)')
         .then(function (rows) {
           var l = rows && rows[0]
