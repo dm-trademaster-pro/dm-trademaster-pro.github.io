@@ -332,6 +332,22 @@ main > section:not(.hero) { content-visibility: auto; contain-intrinsic-size: au
 .admin-table th { color: var(--text-3); font-weight: 600; }
 .admin-table td .link-button { margin-right: 0.5rem; }
 .badge-off { color: var(--down); }
+/* Œil des champs mot de passe : afficher ou masquer la saisie (site.js). */
+.pw-field { position: relative; display: block; }
+.account-form .pw-field input.pw-input {
+  width: 100%; padding: 0.75rem 3rem 0.75rem 0.875rem; border-radius: 0.625rem; border: 1px solid var(--border);
+  background: #050b16; color: var(--text); font: inherit;
+}
+.pw-toggle {
+  position: absolute; top: 50%; right: 0.375rem; transform: translateY(-50%);
+  display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0;
+  border: 0; border-radius: 0.5rem; background: none; color: var(--text-3); cursor: pointer;
+}
+.pw-toggle:hover, .pw-toggle[aria-pressed="true"] { color: var(--cyan); }
+.pw-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 0; }
+.pw-toggle svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pw-toggle[aria-pressed="true"] .pw-slash { display: none; }
+input.pw-input::-ms-reveal, input.pw-input::-ms-clear { display: none; }
 /* Un élément masqué le reste, même s'il a un affichage défini (formulaires du compte). */
 [hidden] { display: none !important; }
 /* Téléphone : chaque ligne des tableaux d'administration devient une fiche. */

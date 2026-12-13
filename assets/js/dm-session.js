@@ -1,5 +1,5 @@
-// DM TradeMaster Pro — session du compte DM sur le site (pages « Mon compte » et
-// « Administration », phase 6B.7). Valeurs PUBLIQUES seulement (adresse du projet, clé
+// DM TradeMaster Pro — session du compte DM sur le site (pages « Mon compte », « Administration »
+// et « Télécharger », phase 6B.7). Valeurs PUBLIQUES seulement (adresse du projet, clé
 // « publishable »). La session vit dans l'onglet ouvert (sessionStorage) : elle disparaît en
 // fermant l'onglet ; le mot de passe n'est jamais gardé. Tous les droits sont vérifiés par la
 // base (règles d'isolation, rôle administrateur).
@@ -24,6 +24,8 @@
   function write(session) {
     if (session) sessionStorage.setItem(STORE, JSON.stringify(session))
     else sessionStorage.removeItem(STORE)
+    // Prévient l'en-tête (site.js) pour montrer ou retirer le lien « Administration ».
+    try { window.dispatchEvent(new Event('dm-session')) } catch (e) { /* ancien navigateur */ }
   }
 
   function raw(method, path, body, token, extra) {
@@ -50,6 +52,7 @@
   }
 
   function keep(data) {
+    var previous = read()
     var session = {
       access: data.access_token,
       refresh: data.refresh_token,
@@ -57,6 +60,8 @@
       email: data.user && data.user.email,
       id: data.user && data.user.id,
     }
+    // Un rafraîchissement du jeton garde le rôle déjà vérifié ; une nouvelle connexion le perd.
+    if (previous && previous.admin && previous.id && previous.id === session.id) session.admin = true
     write(session)
     return session
   }
@@ -92,6 +97,19 @@
     },
     rpc: function (name, args) {
       return window.DMSession.call('POST', '/rest/v1/rpc/' + name, args || {})
+    },
+    /** Demande à la base si ce compte a le rôle administrateur et le note dans la session de
+     *  l'onglet (pour afficher les liens vers l'administration). La base reste seule juge. */
+    checkAdmin: function () {
+      return window.DMSession.rpc('am_i_admin').then(function (yes) {
+        var current = read()
+        if (current) {
+          if (yes === true) current.admin = true
+          else delete current.admin
+          write(current)
+        }
+        return yes === true
+      })
     },
   }
 })()

@@ -50,7 +50,7 @@
   function start() {
     return S.current().then(function (session) {
       if (!session) { form.hidden = false; admin.hidden = true; return }
-      return S.rpc('am_i_admin').then(function (yes) {
+      return S.checkAdmin().then(function (yes) {
         if (!yes) {
           S.signOut()
           form.hidden = false
