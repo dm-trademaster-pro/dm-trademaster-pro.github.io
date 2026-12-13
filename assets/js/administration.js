@@ -216,6 +216,17 @@
     })
   }
 
+  var google = form.querySelector('[data-action="google"]')
+  if (google) {
+    google.addEventListener('click', function () {
+      google.disabled = true
+      S.signInWithGoogle('administration.html').catch(function (e) {
+        google.disabled = false
+        say(form, e.message, false)
+      })
+    })
+  }
+
   form.addEventListener('submit', function (event) {
     event.preventDefault()
     var email = form.email.value.trim()
@@ -230,5 +241,6 @@
   })
   document.getElementById('filtre').addEventListener('input', drawMembers)
 
-  start()
+  // Retour de Google (?code=…) : session enregistrée, puis la base vérifie le rôle.
+  S.finishGoogle().then(start, function (e) { say(form, e.message, false); start() })
 })()

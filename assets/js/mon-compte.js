@@ -8,6 +8,7 @@
   var S = window.DMSession
   var form = document.getElementById('form-connexion')
   var space = document.getElementById('espace')
+  var acceptance = document.getElementById('form-acceptation')
   if (!S || !form || !space) return
 
   var PLANS = { gratuit: 'Gratuit', starter: 'Starter', professional: 'Professional', enterprise: 'Enterprise' }
@@ -35,6 +36,14 @@
       if (!session) { show(false); return }
       show(true)
       field('email').textContent = session.email || ''
+      // Un compte créé par « Continuer avec Google » depuis cette page n'a pas encore accepté
+      // les conditions ni l'avertissement sur les risques : on les demande avant le reste.
+      if (acceptance) {
+        S.hasAccepted().then(function (yes) {
+          acceptance.hidden = yes
+          space.classList.toggle('needs-acceptance', !yes)
+        }, function () {})
+      }
       // Accès à l'administration pour les comptes qui en ont le rôle (vérifié par la base).
       var adminAccess = field('admin-access')
       S.checkAdmin().then(function (yes) { adminAccess.hidden = !yes }, function () { adminAccess.hidden = true })
@@ -155,6 +164,31 @@
       }).catch(function (e) { say(space, e.message, false) })
   }
 
+  var google = form.querySelector('[data-action="google"]')
+  if (google) {
+    google.addEventListener('click', function () {
+      google.disabled = true
+      S.signInWithGoogle('mon-compte.html').catch(function (e) {
+        google.disabled = false
+        say(form, e.message, false)
+      })
+    })
+  }
+
+  if (acceptance) {
+    acceptance.addEventListener('submit', function (event) {
+      event.preventDefault()
+      if (!acceptance.elements.terms.checked || !acceptance.elements.risks.checked) {
+        say(acceptance, 'Cochez les deux cases pour continuer.', false)
+        return
+      }
+      S.acceptNow().then(function () {
+        acceptance.hidden = true
+        space.classList.remove('needs-acceptance')
+      }, function (e) { say(acceptance, e.message, false) })
+    })
+  }
+
   form.addEventListener('submit', function (event) {
     event.preventDefault()
     var email = form.email.value.trim()
@@ -165,7 +199,12 @@
 
   space.addEventListener('click', function (event) {
     var action = event.target && event.target.getAttribute && event.target.getAttribute('data-action')
-    if (action === 'sign-out') { S.signOut(); show(false) }
+    if (action === 'sign-out') {
+      S.signOut()
+      show(false)
+      if (acceptance) acceptance.hidden = true
+      space.classList.remove('needs-acceptance')
+    }
     if (action === 'export') {
       Promise.all([
         S.call('GET', '/rest/v1/analyses?select=*&order=symbol'),
@@ -200,5 +239,6 @@
     }
   })
 
-  load()
+  // Retour de Google (?code=…) : session enregistrée avant d'afficher le compte.
+  S.finishGoogle().then(load, function (e) { say(form, e.message, false); load() })
 })()

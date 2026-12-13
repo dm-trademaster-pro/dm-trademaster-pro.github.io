@@ -93,6 +93,22 @@
         show(signup, error.message, false)
       }).then(function () { busy(signup, false) })
     })
+
+    // Inscription avec Google : mêmes deux accords que le formulaire, gardés dans le profil au retour.
+    var google = signup.querySelector('[data-action="google"]')
+    if (google) {
+      google.addEventListener('click', function () {
+        if (!window.DMSession) return show(signup, 'Connexion Google indisponible : rechargez la page.', false)
+        if (!signup.elements.terms.checked || !signup.elements.risks.checked) {
+          return show(signup, 'Cochez d’abord les deux cases : conditions d’utilisation et avertissement sur les risques.', false)
+        }
+        google.disabled = true
+        window.DMSession.signInWithGoogle('mon-compte.html', new Date().toISOString()).catch(function (error) {
+          google.disabled = false
+          show(signup, error.message, false)
+        })
+      })
+    }
   }
 
   // ------------------------------------------------------------------ mot de passe oublié
