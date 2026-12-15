@@ -7,8 +7,8 @@
     "notes": "Logiciel DM TRADEMASTER PRO pour PC Windows."
   },
   "android": {
-    "version": "0.1.9-android.10",
-    "code": 10,
+    "version": "0.1.9-android.11",
+    "code": 11,
     "page": "https://dm-trademaster-pro.github.io/telecharger.html#android",
     "notes": "Application DM TRADEMASTER PRO pour téléphone et tablette Android."
   }
