@@ -2,6 +2,7 @@
 
 Site statique (HTML, CSS, JavaScript) présentant le logiciel DM TradeMaster Pro, en développement pour la communauté DM. Hébergé par GitHub Pages : https://dm-trademaster-pro.github.io/
 
+- Application Android : l'APK signée est servie par le site lui-même (`assets/apk/`, n'expire pas) ; l'installateur Windows vient des publications du dépôt public `dm-trademaster-pro-releases`.
 - Police Inter : SIL Open Font License 1.1 (`licences/inter-OFL-1.1.txt`).
 - Icônes et graphique animé : dessins originaux.
 - Captures : logiciel en développement, données de démonstration.
