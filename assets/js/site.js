@@ -1,5 +1,6 @@
 // DM TradeMaster Pro — site vitrine : langue FR/EN, menu, apparitions, adresses de contact,
-// œil des champs mot de passe, lien « Administration » pour les administrateurs.
+// œil des champs mot de passe, lien « Administration » pour les administrateurs, menu du compte
+// avec le choix de l'apparence (mode clair, mode sombre, système : voir theme.js).
 // Aucune bibliothèque externe.
 (function () {
   'use strict'
@@ -45,6 +46,7 @@
     })
     try { localStorage.setItem('dm-site-lang', lang) } catch (e) { /* stockage indisponible */ }
     labelEyes()
+    if (typeof labelAccountMenu === 'function') labelAccountMenu()
   }
   document.querySelectorAll('.lang button').forEach(function (b) {
     b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang')) })
@@ -65,6 +67,9 @@
     links.addEventListener('click', function (e) {
       if (e.target.closest('a')) { links.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false') }
     })
+  }
+  function closeNavMenu() {
+    if (toggle && links) { links.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false') }
   }
   var header = document.querySelector('.site-header')
   function onScroll() { if (header) header.classList.toggle('is-scrolled', window.scrollY > 8) }
@@ -206,4 +211,211 @@
   }
   window.addEventListener('dm-session', adminLink)
   adminLink()
+  /* ------------------------------------------------------------------ menu du compte */
+  // Icône en haut à droite de chaque page : e-mail du compte connecté (lu dans la session de
+  // l'onglet, aucune requête), « Mon compte », « Apparence » (mode clair, mode sombre, système),
+  // puis « Se déconnecter » ou « Se connecter » / « Créer un compte ».
+  var TEXT = {
+    fr: {
+      open: 'Menu du compte', guest: 'Non connecté', guestHint: 'Connectez-vous pour retrouver votre compte DM',
+      account: 'Mon compte', appearance: 'Apparence', light: 'Mode clair', dark: 'Mode sombre', system: 'Système',
+      signIn: 'Se connecter', signUp: 'Créer un compte', signOut: 'Se déconnecter',
+    },
+    en: {
+      open: 'Account menu', guest: 'Not signed in', guestHint: 'Sign in to find your DM account',
+      account: 'My account', appearance: 'Appearance', light: 'Light mode', dark: 'Dark mode', system: 'System',
+      signIn: 'Sign in', signUp: 'Create an account', signOut: 'Sign out',
+    },
+  }
+  var ICONS = {
+    user: ['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M4 21c.8-4 4-6 8-6s7.2 2 8 6'],
+    chev: ['M9 6l6 6-6 6'],
+    tick: ['M5 12.5l4.5 4.5L19 7.5'],
+  }
+  function icon(name, cls) {
+    var svg = document.createElementNS(SVG, 'svg')
+    svg.setAttribute('viewBox', '0 0 24 24')
+    svg.setAttribute('aria-hidden', 'true')
+    svg.setAttribute('focusable', 'false')
+    if (cls) svg.setAttribute('class', cls)
+    ICONS[name].forEach(function (d) {
+      var path = document.createElementNS(SVG, 'path')
+      path.setAttribute('d', d)
+      svg.appendChild(path)
+    })
+    return svg
+  }
+  function el(tag, attrs, text) {
+    var node = document.createElement(tag)
+    Object.keys(attrs || {}).forEach(function (k) { node.setAttribute(k, attrs[k]) })
+    if (text) node.textContent = text
+    return node
+  }
+  function session() {
+    try { return JSON.parse(sessionStorage.getItem('dm-session') || 'null') } catch (e) { return null }
+  }
+  function t(key) { return (TEXT[root.lang === 'en' ? 'en' : 'fr'])[key] }
+
+  // Adresse de base du site, tirée de celle de ce script : les liens du menu marchent aussi
+  // depuis la page 404, qui peut s'afficher à n'importe quelle adresse.
+  var here = document.currentScript && document.currentScript.src
+  var base = here ? new URL('../../', here).href : ''
+  var nav = document.querySelector('.site-header .nav')
+  var accountBox = null
+  var accountBtn = null
+  var accountPanel = null
+  var appearanceBtn = null
+  var appearanceSub = null
+
+  function labelAccountMenu() {
+    if (!accountBox) return
+    accountBtn.setAttribute('aria-label', t('open'))
+    accountBtn.title = t('open')
+    accountBox.querySelectorAll('[data-label]').forEach(function (node) {
+      node.firstChild.nodeValue = t(node.getAttribute('data-label'))
+    })
+  }
+  function markTheme() {
+    if (!appearanceSub || !window.DMTheme) return
+    var choice = window.DMTheme.get()
+    appearanceSub.querySelectorAll('[data-theme-option]').forEach(function (b) {
+      b.setAttribute('aria-checked', String(b.getAttribute('data-theme-option') === choice))
+    })
+  }
+  function item(tag, label, attrs) {
+    var node = el(tag, attrs)
+    node.className = 'account-item' + (attrs && attrs['data-class'] ? ' ' + attrs['data-class'] : '')
+    node.removeAttribute('data-class')
+    var span = el('span', { 'data-label': label })
+    span.appendChild(document.createTextNode(t(label)))
+    node.appendChild(span)
+    return node
+  }
+  function fillPanel() {
+    while (accountPanel.firstChild) accountPanel.removeChild(accountPanel.firstChild)
+    var s = session()
+    var head = el('li', { role: 'none', class: 'account-email' })
+    if (s && s.email) {
+      head.textContent = s.email
+    } else {
+      var guest = el('span', { 'data-label': 'guest' })
+      guest.appendChild(document.createTextNode(t('guest')))
+      var hint = el('small', { 'data-label': 'guestHint' })
+      hint.appendChild(document.createTextNode(t('guestHint')))
+      head.appendChild(guest)
+      head.appendChild(hint)
+    }
+    accountPanel.appendChild(head)
+    accountPanel.appendChild(el('li', { role: 'separator', class: 'account-sep' }))
+
+    var li = el('li', { role: 'none' })
+    li.appendChild(item('a', 'account', { role: 'menuitem', href: base + 'mon-compte.html' }))
+    accountPanel.appendChild(li)
+
+    // Apparence : sous-menu à trois choix (un seul coché).
+    var app = el('li', { role: 'none', class: 'account-appearance' })
+    appearanceBtn = item('button', 'appearance', {
+      type: 'button', role: 'menuitem', 'aria-haspopup': 'menu', 'aria-expanded': 'false',
+      'aria-controls': 'menu-apparence',
+    })
+    appearanceBtn.appendChild(icon('chev', 'chev'))
+    appearanceSub = el('ul', { role: 'menu', id: 'menu-apparence', class: 'account-sub', hidden: '' })
+    ;['light', 'dark', 'system'].forEach(function (choice) {
+      var opt = el('li', { role: 'none' })
+      var b = item('button', choice, { type: 'button', role: 'menuitemradio', 'data-theme-option': choice, 'aria-checked': 'false' })
+      b.appendChild(icon('tick', 'tick'))
+      opt.appendChild(b)
+      appearanceSub.appendChild(opt)
+    })
+    app.appendChild(appearanceBtn)
+    app.appendChild(appearanceSub)
+    accountPanel.appendChild(app)
+    markTheme()
+
+    accountPanel.appendChild(el('li', { role: 'separator', class: 'account-sep' }))
+    var end = el('li', { role: 'none' })
+    if (s && s.access) {
+      end.appendChild(item('button', 'signOut', { type: 'button', role: 'menuitem', 'data-action': 'sign-out', 'data-class': 'is-danger' }))
+    } else {
+      end.appendChild(item('a', 'signIn', { role: 'menuitem', href: base + 'mon-compte.html' }))
+      var up = el('li', { role: 'none' })
+      up.appendChild(item('a', 'signUp', { role: 'menuitem', href: base + 'inscription.html' }))
+      accountPanel.appendChild(end)
+      end = up
+    }
+    accountPanel.appendChild(end)
+  }
+  function items() {
+    return Array.prototype.filter.call(accountPanel.querySelectorAll('.account-item'), function (n) {
+      return !n.closest('[hidden]')
+    })
+  }
+  function openSub(open) {
+    appearanceSub.hidden = !open
+    appearanceBtn.setAttribute('aria-expanded', String(open))
+  }
+  function openAccount(open, focusFirst) {
+    if (open) { closeNavMenu(); fillPanel() }
+    accountPanel.hidden = !open
+    accountBtn.setAttribute('aria-expanded', String(open))
+    if (open && focusFirst) { var list = items(); if (list[0]) list[0].focus() }
+  }
+  function signOut() {
+    // Les pages du compte chargent la session (dm-session.js) : déconnexion auprès du service DM.
+    // Ailleurs, la page « Mon compte » fait la déconnexion à l'arrivée.
+    if (window.DMSession && window.DMSession.signOut) {
+      window.DMSession.signOut()
+      location.reload()
+    } else {
+      location.href = base + 'mon-compte.html#deconnexion'
+    }
+  }
+
+  if (nav) {
+    accountBox = el('div', { class: 'account-menu' })
+    accountBtn = el('button', { type: 'button', class: 'account-btn', 'aria-haspopup': 'menu', 'aria-expanded': 'false', 'aria-controls': 'menu-compte' })
+    accountBtn.appendChild(icon('user'))
+    accountPanel = el('ul', { role: 'menu', id: 'menu-compte', class: 'account-panel', hidden: '' })
+    accountBox.appendChild(accountBtn)
+    accountBox.appendChild(accountPanel)
+    nav.appendChild(accountBox)
+    fillPanel()
+    labelAccountMenu()
+
+    accountBtn.addEventListener('click', function () { openAccount(accountPanel.hidden, false) })
+    accountBtn.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); openAccount(true, true) }
+    })
+    accountPanel.addEventListener('click', function (e) {
+      var target = e.target.closest('.account-item')
+      if (!target) return
+      if (target === appearanceBtn) { openSub(appearanceSub.hidden); return }
+      var choice = target.getAttribute('data-theme-option')
+      if (choice) {
+        if (window.DMTheme) window.DMTheme.set(choice)
+        markTheme()
+        return
+      }
+      if (target.getAttribute('data-action') === 'sign-out') { openAccount(false); signOut() }
+    })
+    accountPanel.addEventListener('keydown', function (e) {
+      var list = items()
+      var at = list.indexOf(document.activeElement)
+      if (e.key === 'Escape') { e.preventDefault(); openAccount(false); accountBtn.focus() }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); if (list.length) list[(at + 1) % list.length].focus() }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (list.length) list[(at - 1 + list.length) % list.length].focus() }
+      else if (e.key === 'ArrowRight' && document.activeElement === appearanceBtn) {
+        e.preventDefault(); openSub(true); var first = appearanceSub.querySelector('.account-item'); if (first) first.focus()
+      } else if (e.key === 'ArrowLeft' && appearanceSub.contains(document.activeElement)) {
+        e.preventDefault(); openSub(false); appearanceBtn.focus()
+      } else if (e.key === 'Tab') { openAccount(false) }
+    })
+    document.addEventListener('click', function (e) {
+      if (!accountPanel.hidden && !accountBox.contains(e.target)) openAccount(false)
+    })
+    if (toggle) toggle.addEventListener('click', function () { if (!accountPanel.hidden) openAccount(false) })
+    if (window.DMTheme) window.DMTheme.onChange(markTheme)
+    // Connexion ou déconnexion dans la page (dm-session.js) : l'e-mail du menu suit.
+    window.addEventListener('dm-session', function () { if (!accountPanel.hidden) fillPanel() })
+  }
 })()

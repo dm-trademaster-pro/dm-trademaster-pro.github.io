@@ -239,6 +239,13 @@
     }
   })
 
+  // « Se déconnecter » choisi dans le menu du compte d'une autre page : déconnexion ici, où la
+  // session DM est chargée, puis formulaire de connexion.
+  if (location.hash === '#deconnexion') {
+    S.signOut()
+    try { history.replaceState(null, '', location.pathname + location.search) } catch (e) { /* ancien navigateur */ }
+  }
+
   // Retour de Google (?code=…) : session enregistrée avant d'afficher le compte.
   S.finishGoogle().then(load, function (e) { say(form, e.message, false); load() })
 })()
