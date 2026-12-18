@@ -2,13 +2,13 @@
   "schema": 1,
   "about": "Dernières versions publiées, lues par le logiciel Windows et l'application Android (avis de mise à jour et annonce de l'autre version). À mettre à jour à chaque nouvelle version.",
   "windows": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "page": "https://dm-trademaster-pro.github.io/telecharger.html",
     "notes": "Logiciel DM TRADEMASTER PRO pour PC Windows."
   },
   "android": {
-    "version": "0.1.9-android.11",
-    "code": 11,
+    "version": "0.1.10-android.12",
+    "code": 12,
     "page": "https://dm-trademaster-pro.github.io/telecharger.html#android",
     "notes": "Application DM TRADEMASTER PRO pour téléphone et tablette Android."
   }
